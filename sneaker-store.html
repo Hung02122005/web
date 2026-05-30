@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX KICKS — Giày Thể Thao</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+ 
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">APEX<span>KICKS</span></a>
+  <ul class="nav-links">
+    <li><a href="#football">⚽ Bóng Đá</a></li>
+    <li><a href="#volleyball">🏐 Bóng Chuyền</a></li>
+    <li><a href="#basketball">🏀 Bóng Rổ</a></li>
+    <li><a href="#sizeguide">Bảng Size</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-bar">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Tìm kiếm giày..." oninput="globalSearch()">
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 GIỎ HÀNG
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ NEW COLLECTION 2025</div>
+    <h1 class="hero-title">
+      BƯỚC VÀO<br>
+      <span class="outline">ĐỈNH CAO</span><br>
+      <span class="accent-text">THỂ THAO</span>
+    </h1>
+    <p class="hero-sub">Chuyên cung cấp giày thể thao chính hãng — Bóng Đá · Bóng Chuyền · Bóng Rổ</p>
+    <div class="hero-actions">
+      <a href="#football" class="btn-primary">KHÁM PHÁ NGAY</a>
+      <a href="#sizeguide" class="btn-ghost">BẢNG SIZE</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">24</div><div class="stat-label">Sản phẩm</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Môn thể thao</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">Chính hãng</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-sport-cards">
+      <div class="sport-card sc-football" onclick="document.getElementById('football').scrollIntoView({behavior:'smooth'})">
+        <div class="sc-icon">⚽</div>
+        <div class="sc-name">BÓNG ĐÁ</div>
+        <div class="sc-count">8 sản phẩm</div>
+      </div>
+      <div class="sport-card sc-volleyball" onclick="document.getElementById('volleyball').scrollIntoView({behavior:'smooth'})">
+        <div class="sc-icon">🏐</div>
+        <div class="sc-name">BÓNG CHUYỀN</div>
+        <div class="sc-count">8 sản phẩm</div>
+      </div>
+      <div class="sport-card sc-basketball" onclick="document.getElementById('basketball').scrollIntoView({behavior:'smooth'})">
+        <div class="sc-icon">🏀</div>
+        <div class="sc-name">BÓNG RỔ</div>
+        <div class="sc-count">8 sản phẩm</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="mq-item">MIỄN PHÍ VẬN CHUYỂN ✦</span>
+    <span class="mq-item">HÀNG CHÍNH HÃNG 100% ✦</span>
+    <span class="mq-item">ĐỔI TRẢ 30 NGÀY ✦</span>
+    <span class="mq-item">GIAO HÀNG 24H ✦</span>
+    <span class="mq-item">GIẢM 20% ĐƠN ĐẦU ✦</span>
+    <span class="mq-item">MIỄN PHÍ VẬN CHUYỂN ✦</span>
+    <span class="mq-item">HÀNG CHÍNH HÃNG 100% ✦</span>
+    <span class="mq-item">ĐỔI TRẢ 30 NGÀY ✦</span>
+    <span class="mq-item">GIAO HÀNG 24H ✦</span>
+    <span class="mq-item">GIẢM 20% ĐƠN ĐẦU ✦</span>
+  </div>
+</div>
+ 
+<!-- ⚽ BÓNG ĐÁ -->
+<section id="football" class="products-section football-bg">
+  <div class="section-head">
+    <div class="section-sport-label football-label">⚽ BÓNG ĐÁ</div>
+    <h2 class="section-title">GIÀY <span class="dim">SÂN CỎ NHÂN TẠO</span></h2>
+    <p class="section-sub">Nike · Mizuno — Chuyên dụng sân TF</p>
+  </div>
+  <div class="filter-bar" id="filterFootball">
+    <button class="chip chip-football active" onclick="filterSport('football','all',this)">Tất cả</button>
+    <button class="chip chip-football" onclick="filterSport('football','nike',this)">Nike</button>
+    <button class="chip chip-football" onclick="filterSport('football','mizuno',this)">Mizuno</button>
+    <button class="chip chip-football" onclick="filterSport('football','sale',this)">Đang giảm giá</button>
+    <select class="sort-sel" onchange="sortSport('football',this.value)">
+      <option value="">Sắp xếp</option>
+      <option value="asc">Giá tăng dần</option>
+      <option value="desc">Giá giảm dần</option>
+    </select>
+  </div>
+  <div class="products-grid" id="gridFootball"></div>
+</section>
+ 
+<!-- 🏐 BÓNG CHUYỀN -->
+<section id="volleyball" class="products-section volleyball-bg">
+  <div class="section-head">
+    <div class="section-sport-label volleyball-label">🏐 BÓNG CHUYỀN</div>
+    <h2 class="section-title">GIÀY <span class="dim">SÀN NHÀ</span></h2>
+    <p class="section-sub">ASICS — Công nghệ Gel đệm sốc chuyên biệt</p>
+  </div>
+  <div class="filter-bar" id="filterVolleyball">
+    <button class="chip chip-volleyball active" onclick="filterSport('volleyball','all',this)">Tất cả</button>
+    <button class="chip chip-volleyball" onclick="filterSport('volleyball','skyElite',this)">Sky Elite FF</button>
+    <button class="chip chip-volleyball" onclick="filterSport('volleyball','netburner',this)">Netburner</button>
+    <button class="chip chip-volleyball" onclick="filterSport('volleyball','other',this)">Khác</button>
+    <select class="sort-sel" onchange="sortSport('volleyball',this.value)">
+      <option value="">Sắp xếp</option>
+      <option value="asc">Giá tăng dần</option>
+      <option value="desc">Giá giảm dần</option>
+    </select>
+  </div>
+  <div class="products-grid" id="gridVolleyball"></div>
+</section>
+ 
+<!-- 🏀 BÓNG RỔ -->
+<section id="basketball" class="products-section basketball-bg">
+  <div class="section-head">
+    <div class="section-sport-label basketball-label">🏀 BÓNG RỔ</div>
+    <h2 class="section-title">GIÀY <span class="dim">SÂN COURT</span></h2>
+    <p class="section-sub">PEAK — Công nghệ Taichi hồi năng lượng</p>
+  </div>
+  <div class="filter-bar" id="filterBasketball">
+    <button class="chip chip-basketball active" onclick="filterSport('basketball','all',this)">Tất cả</button>
+    <button class="chip chip-basketball" onclick="filterSport('basketball','taichi',this)">Taichi Series</button>
+    <button class="chip chip-basketball" onclick="filterSport('basketball','voSong',this)">Vô Song</button>
+    <select class="sort-sel" onchange="sortSport('basketball',this.value)">
+      <option value="">Sắp xếp</option>
+      <option value="asc">Giá tăng dần</option>
+      <option value="desc">Giá giảm dần</option>
+    </select>
+  </div>
+  <div class="products-grid" id="gridBasketball"></div>
+</section>
+ 
+<!-- BẢNG SIZE -->
+<section id="sizeguide" class="sizeguide-section">
+  <div class="section-sport-label" style="color:#fff;opacity:.5">✦ HƯỚNG DẪN</div>
+  <h2 class="section-title">BẢNG <span class="dim">SIZE GIÀY</span></h2>
+  <div class="size-two-col">
+    <table class="size-table">
+      <thead>
+        <tr><th>EU</th><th>US Nam</th><th>US Nữ</th><th>CM</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>38</td><td>6</td><td>7.5</td><td>24.0</td></tr>
+        <tr><td>39</td><td>6.5</td><td>8</td><td>24.5</td></tr>
+        <tr><td>40</td><td>7</td><td>8.5</td><td>25.0</td></tr>
+        <tr><td>41</td><td>8</td><td>9.5</td><td>25.5</td></tr>
+        <tr><td>42</td><td>8.5</td><td>10</td><td>26.0</td></tr>
+        <tr><td>43</td><td>9.5</td><td>11</td><td>27.0</td></tr>
+        <tr><td>44</td><td>10</td><td>11.5</td><td>27.5</td></tr>
+        <tr><td>45</td><td>11</td><td>12.5</td><td>28.5</td></tr>
+      </tbody>
+    </table>
+    <div class="size-tips">
+      <h3>Cách đo size chính xác</h3>
+      <p>1. Đặt chân lên giấy, vẽ theo viền rồi đo chiều dài từ gót đến ngón dài nhất.</p>
+      <p>2. Đo vào buổi chiều tối — khi chân đã nở tự nhiên.</p>
+      <p>3. Nếu ở giữa 2 size, chọn size lớn hơn để thoải mái.</p>
+      <div class="size-tip-box">💡 Giày bóng đá TF thường chọn đúng size hoặc nhỏ hơn 0.5 để ôm chân hơn.</div>
+      <div class="size-tip-box" style="border-color:var(--cyan)">💡 Giày bóng chuyền & bóng rổ nên chọn lớn hơn 0.5 size để có khoảng thở.</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- NEWSLETTER -->
+<div class="newsletter-section">
+  <div class="newsletter-pattern"></div>
+  <div class="newsletter-inner">
+    <h2>NHẬN ƯU ĐÃI ĐỘC QUYỀN</h2>
+    <p>Đăng ký ngay — nhận ngay mã giảm 20% đơn đầu tiên</p>
+    <div class="nl-form">
+      <input type="email" id="nlEmail" placeholder="Nhập email của bạn...">
+      <button onclick="subscribe()">ĐĂNG KÝ</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="logo" style="font-size:1.8rem;margin-bottom:12px">APEX<span>KICKS</span></div>
+      <p style="color:var(--muted);font-size:.85rem;line-height:1.7">Cửa hàng giày thể thao chính hãng — Bóng Đá · Bóng Chuyền · Bóng Rổ</p>
+    </div>
+    <div>
+      <div class="footer-title">DANH MỤC</div>
+      <ul class="footer-links">
+        <li><a href="#football">Giày Bóng Đá</a></li>
+        <li><a href="#volleyball">Giày Bóng Chuyền</a></li>
+        <li><a href="#basketball">Giày Bóng Rổ</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">HỖ TRỢ</div>
+      <ul class="footer-links">
+        <li><a href="#sizeguide">Bảng Size</a></li>
+        <li><a href="#">Chính sách đổi trả</a></li>
+        <li><a href="#">Theo dõi đơn hàng</a></li>
+        <li><a href="#">Liên hệ</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">THƯƠNG HIỆU</div>
+      <ul class="footer-links">
+        <li><a href="#">Nike</a></li>
+        <li><a href="#">Mizuno</a></li>
+        <li><a href="#">ASICS</a></li>
+        <li><a href="#">PEAK</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 APEX KICKS. All rights reserved.</span>
+    <div class="socials">
+      <a href="#">FB</a><a href="#">IG</a><a href="#">TT</a>
+    </div>
+  </div>
+</footer>
+ 
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <span class="cart-title">GIỎ HÀNG (<span id="cartCount">0</span>)</span>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">🛒<br>Giỏ hàng trống</div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>TỔNG CỘNG</span>
+      <span id="cartTotal" class="cart-total-num">0 ₫</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">THANH TOÁN NGAY →</button>
+  </div>
+</div>
+ 
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-info">
+      <div class="modal-brand" id="modalBrand"></div>
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="modal-size-label">CHỌN SIZE</div>
+      <div class="modal-sizes" id="modalSizes"></div>
+      <button class="btn-add-modal" onclick="addFromModal()">THÊM VÀO GIỎ HÀNG</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- TOAST -->
+<div class="toast" id="toast"><span class="toast-dot"></span><span id="toastMsg"></span></div>
+ 
+<script src="script.js"></script>
+</body>
+</html>
+ 
